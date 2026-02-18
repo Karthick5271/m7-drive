@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - M7 Drive{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <div class="auth-header">
+            <i class="fas fa-cloud"></i>
+            <h1>M7 Drive</h1>
+            <p>Sign in to your account</p>
+        </div>
+        <form method="post" class="auth-form" autocomplete="off">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username" placeholder="Enter your username" required autofocus autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                <input type="password" name="password" id="id_password" placeholder="Enter your password" required autocomplete="new-password">
+            </div>
+            {% if form.errors %}
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i> Invalid username or password
+                </div>
+            {% endif %}
+            <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{% url 'register' %}">Sign up</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
